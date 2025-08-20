@@ -34,8 +34,6 @@ public class SecurityConfig {
 
     @Bean
     SecurityFilterChain filterChain(HttpSecurity http) throws Exception {
-        log.warn(
-                "H2 database console is unsecured for development purposes. THIS CONFIGURATION SHOULD NOT MAKE IT INTO A QA OR PROD ENVIRONMENT!!!");
         // @formatter:off
         return http
                 .csrf(csrf -> csrf.disable())
@@ -45,17 +43,15 @@ public class SecurityConfig {
                     auth.anyRequest().authenticated();
                 })
                 .httpBasic(withDefaults())
-                // See: https://www.baeldung.com/spring-cors
-                // H2 console required frameOptions be disabled, see: https://springframework.guru/using-the-h2-database-console-in-spring-boot-with-spring-security/
                 .cors(cors -> cors.configurationSource(withLocalAllowedCorsConfig()))
                 .headers(headers -> {
                     headers.frameOptions(frameOptions -> {
                         frameOptions.disable();
                     });
                 })
-                // .exceptionHandling(exceptionHandling -> {
-                    // exceptionHandling.accessDeniedPage("/accessDenied.html");
-                // })
+                .exceptionHandling(exceptionHandling -> {
+                    exceptionHandling.accessDeniedPage("/accessDenied.html");
+                })
                 .build();
         // @formatter:on
     }
