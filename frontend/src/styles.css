@@ -1,0 +1,30 @@
+@import 'tailwindcss';
+
+@theme {
+  /* disable out of box colors */
+  --color-\*: initial;
+
+  --color-background: #1b1e1d;
+  --color-foreground: #282c2b;
+
+  --color-primary: #42cafd;
+  --color-secondary: #1e8fb8;
+
+  --color-white: #ffffff;
+  --color-black: #000000;
+  --color-gray: #6c757d;
+
+  --color-info: #337ca0;
+  --color-warning: #fffc31;
+  --color-danger: #ff1d15;
+  --color-success: #3ec300;
+}
+
+body {
+  @apply m-0;
+  font-family:
+    -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu',
+    'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue', sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
